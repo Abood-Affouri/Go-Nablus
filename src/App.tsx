@@ -1,4 +1,5 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import CarList from './container/CarList'
 
 const pages = [
   ['/', 'Home'],
@@ -18,8 +19,7 @@ const pages = [
   ['/contact-us', 'Contact Us'],
 ]
 
-function PlaceholderPage({ title }) {
-  return (
+function PlaceholderPage({ title }: { title: string }) {  return (
     <main className="mx-auto max-w-6xl p-8">
       <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
       <p className="mt-2 text-slate-600">هذه الصفحة جاهزة لإضافة التصميم والمحتوى.</p>
@@ -50,7 +50,9 @@ function App() {
             <Route
               key={path}
               path={path}
-              element={<PlaceholderPage title={title} />}
+              element={
+  path === '/cars' ? <CarList /> : <PlaceholderPage title={title} />
+}
             />
           ))}
         </Routes>
