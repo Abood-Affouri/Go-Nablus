@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import CarCard, { type Car } from '../component/CarCard'
+import CarCard from '../component/CarCard'
+import type { Car } from '../types/car'
 
 const CarList = () => {
   const [cars, setCars] = useState<Car[]>([])

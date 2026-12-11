@@ -1,11 +1,4 @@
- export type Car = {
-  id: string
-  name: string
-  image: string
-  brand: string
-  category: string
-  pricePerDay: string | number
-}
+import type { Car } from '../types/car'
 
 type CarCardProps = {
   car: Car
