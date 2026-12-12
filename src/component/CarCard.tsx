@@ -2,9 +2,11 @@ import type { Car } from '../types/car'
 
 type CarCardProps = {
   car: Car
+  isFavorite: boolean
+  onToggleFavorite: (id: string) => void
 }
 
-const CarCard = ({ car }: CarCardProps) => {
+const CarCard = ({ car, isFavorite, onToggleFavorite }: CarCardProps) => {
   return (
     <article className="overflow-hidden rounded-xl bg-white shadow">
       <img
@@ -14,7 +16,17 @@ const CarCard = ({ car }: CarCardProps) => {
       />
 
       <div className="p-4">
-        <h2 className="text-xl font-bold">{car.name}</h2>
+        <div className="flex items-start justify-between">
+          <h2 className="text-xl font-bold">{car.name}</h2>
+          <button
+            type="button"
+            onClick={() => onToggleFavorite(car.id)}
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          >
+            {isFavorite ? '♥' : '♡'}
+          </button>
+        </div>
+
         <p className="text-gray-600">
           {car.brand} · {car.category}
         </p>
