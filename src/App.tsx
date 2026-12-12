@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import CarList from './container/CarList'
+import Home from './pages/Home'
 
 const pages = [
   ['/', 'Home'],
@@ -51,7 +52,9 @@ function App() {
               key={path}
               path={path}
               element={
-  path === '/cars' ? <CarList /> : <PlaceholderPage title={title} />
+ path === '/' ? <Home /> :
+path === '/cars' ? <CarList /> :
+<PlaceholderPage title={title} />
 }
             />
           ))}
