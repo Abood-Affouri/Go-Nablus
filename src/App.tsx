@@ -1,6 +1,22 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import CarList from './container/CarList'
 
+import { Navbar } from './component/Navbar';
+
+
+
+import UserProfile from './container/UserProfile';
+
+
+
+
+
+
+
+
+
+
+
 const pages = [
   ['/', 'Home'],
   ['/faq', 'FAQ'],
@@ -29,6 +45,7 @@ function PlaceholderPage({ title }: { title: string }) {  return (
 
 function App() {
   return (
+
     <BrowserRouter>
       <div className="min-h-screen bg-slate-50">
         <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
@@ -46,19 +63,24 @@ function App() {
         </nav>
 
         <Routes>
-          {pages.map(([path, title]) => (
-            <Route
-              key={path}
-              path={path}
-              element={
-  path === '/cars' ? <CarList /> : <PlaceholderPage title={title} />
-}
-            />
-          ))}
-        </Routes>
+  {pages.map(([path, title]) => (
+    <Route
+      key={path}
+      path={path}
+      element={
+        path === '/cars' ? <CarList /> :
+        path === '/profile' ? <UserProfile /> :
+        <PlaceholderPage title={title} />
+      }
+    />
+  ))}
+</Routes>
+      
       </div>
     </BrowserRouter>
+
+
   )
 }
 
-export default App
+export default App;
