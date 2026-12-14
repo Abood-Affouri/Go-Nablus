@@ -7,12 +7,12 @@ function Home(){
     <div>
         <section className="h-[450px] bg-cover bg-center flex items-center justify-center"
        style={{
-    backgroundImage: `linear-gradient(to bottom, transparent 50%, white 100%), url(${hero})`
+   backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.55) 50%, white 100%), url(${hero})`
 }}
         >
 
-            <h1 className="text-4xl font-bold text-white">
-                Your Road starts Here
+            <h1 className="text-4xl font-bold text-slate-900">
+                Your Road Starts Here.
             </h1>
         </section>
         <div className="relative -mt-16 mx-auto max-w-5xl bg-white rounded-xl shadow-lg p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
@@ -32,16 +32,19 @@ function Home(){
                 <option>Electric</option>
             </select>
            </div>
-           <button className="bg-orange-500 text-white rounded-lg p-3 font-bold hover:bg-orange-600">
-            Search Cars
-           </button>
+          <button className="bg-amber-400 text-slate-900 rounded-full p-3 font-bold hover:bg-amber-500">
+        Search Cars →
+      </button>
         </div>
         <section className="max-w-5xl mx-auto mt-12 px-4">
             <h2 className="text-2xl font-bold mb-6">
                 Popular Cars
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl shadow-md overflow-hidden"> 
+            <div className="relative bg-white rounded-xl shadow-md overflow-hidden">
+             <button className="absolute top-3 right-3 bg-white rounded-full w-9 h-9 text-xl text-slate-900 shadow">
+                    ♡
+                    </button>
                 <img 
                 src={rangeRover}
                 alt="Range Rover Velar"
@@ -53,7 +56,7 @@ function Home(){
                     <p className="text-orange-500 font-bold">
                         $85/day
                     </p>
-                    <button className="bg-orange-500 text-white px-6 py-2 rounded-lg">
+                    <button className="bg-slate-900 text-white px-6 py-2 rounded-full">
                         View
                     </button>
                 </div>
@@ -71,8 +74,8 @@ function Home(){
                     <p className="text-orange-500 font-bold">
                         $95/day
                     </p>
-                    <button className="bg-orange-500 text-white px-6 py-2 rounded-lg">
-                        View
+                    <button className="bg-slate-900 text-white px-6 py-2 rounded-full">
+                        view
                     </button>
 
                 </div>
@@ -89,13 +92,37 @@ function Home(){
                     <p className="text-orange-500 font-bold">
                         $75/day
                     </p>
-                    <button className="bg-orange-500 text-white px-6 py-2 rounded-lg">
+                   <button className="bg-slate-900 text-white px-6 py-2 rounded-full">
                         View
-                    </button>
+                   </button>
                  </div>
                 </div>
                 </div>
         </section>
+        <section className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 py-16 px-4">
+
+    <div>
+        <h3 className="font-bold text-slate-900">
+            ⏱ Easy Booking
+        </h3>
+        <p className="text-gray-600">Book in 1 minute.</p>
+    </div>
+
+    <div>
+        <h3 className="font-bold text-slate-900">
+            ✓ Fair Prices
+        </h3>
+        <p className="text-gray-600">No hidden fees.</p>
+    </div>
+
+    <div>
+        <h3 className="font-bold text-slate-900">
+            🎧 24/7 Support
+        </h3>
+        <p className="text-gray-600">We are always here.</p>
+    </div>
+
+</section>
     </div>
     );
 }
