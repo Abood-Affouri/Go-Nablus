@@ -1,70 +1,44 @@
-
-import ForgotPassword from './container/ForgotPassword'
-import MyBookings from './container/MyBookings'
-import About from './container/About'
+import Home from './container/Home'
 import FAQ from './container/FAQ'
-import { BrowserRouter, Route, Routes, Link } from 'react-router-dom'
+import About from './container/About'
+
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import Header from './component/Header'
 import Footer from './component/Footer'
 import CarDetails from './container/CarDetails'
 import CarList from './container/CarList'
-import Home from './container/Home'
+import ForgotPassword from './container/ForgotPassword'
+import MyBookings from './container/MyBookings'
 
 const pages = [
   ['/', 'Home'],
   ['/faq', 'FAQ'],
   ['/about-us', 'About Us'],
-  ['/cars', 'Cars'],
+  ['/cars', 'Car Listing'],
   ['/favorites', 'My Favorites'],
-  ['/search', 'Search'],
+  ['/search', 'Search for a Car'],
   ['/cars/:id', 'Car Details'],
   ['/my-booking', 'My Booking'],
   ['/forgot-password', 'Forgot Password'],
-  ['/booking', 'Booking'],
-  ['/profile', 'Profile'],
+  ['/booking/:id', 'Booking'],
+  ['/profile', 'User Profile'],
   ['/booking-confirmation', 'Booking Confirmation'],
   ['/login', 'Login'],
   ['/signup', 'Signup'],
   ['/contact-us', 'Contact Us'],
 ]
 
-function Navbar() {
-  return (
-    <nav className="bg-white shadow-md px-6 py-4">
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-
-        <Link to="/" className="text-2xl font-bold text-blue-900">
-          Go Nablus
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-5 font-semibold text-gray-700">
-          <Link to="/" className="hover:text-blue-600">Home</Link>
-          <Link to="/cars" className="hover:text-blue-600">Cars</Link>
-          <Link to="/about-us" className="hover:text-blue-600">About Us</Link>
-          <Link to="/faq" className="hover:text-blue-600">FAQ</Link>
-          <Link to="/my-booking" className="hover:text-blue-600">My Booking</Link>
-          <Link to="/contact-us" className="hover:text-blue-600">Contact Us</Link>
-          <Link to="/login" className="hover:text-blue-600">Login</Link>
-        </div>
-
-      </div>
-    </nav>
-  )
-}
-
 function PlaceholderPage({ title }: { title: string }) {
   return (
-    <main className="mx-auto max-w-6xl p-8 min-h-screen">
-      <h1 className="text-3xl font-bold text-slate-900">
-        {title}
-      </h1>
-
-      <p className="mt-2 text-slate-600">
-        هذه الصفحة جاهزة لإضافة التصميم والمحتوى.
-      </p>
+    <main className="mx-auto max-w-6xl p-8">
+      <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
+      <p className="mt-2 text-slate-600">هذه الصفحة جاهزة لإضافة التصميم والمحتوى.</p>
     </main>
   )
 }
 
+
+// Returns the real page if it is ready, otherwise the placeholder
 function getPage(path: string, title: string) {
   if (path === '/') return <Home />
   if (path === '/faq') return <FAQ />
@@ -73,30 +47,38 @@ function getPage(path: string, title: string) {
   if (path === '/cars/:id') return <CarDetails />
   if (path === '/my-booking') return <MyBookings />
   if (path === '/forgot-password') return <ForgotPassword />
-
   return <PlaceholderPage title={title} />
 }
 
 function App() {
   return (
     <BrowserRouter>
+      <div className="flex min-h-screen flex-col bg-cream">
+        <Header />
+        <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
+          {pages.map(([path, title]) =>
+            path.includes(':') ? null : (
+              <Link
+                key={path}
+                to={path}
+                className="text-sm text-blue-700 hover:underline"
+              >
+                {title}
+              </Link>
+            ),
+          )}
+        </nav>
 
-      <Navbar />
+        <div className="flex-1">
+          <Routes>
+            {pages.map(([path, title]) => (
+              <Route key={path} path={path} element={getPage(path, title)} />
+            ))}
+          </Routes>
+        </div>
 
-      <div className="flex-1">
-        <Routes>
-          {pages.map(([path, title]) => (
-            <Route
-              key={path}
-              path={path}
-              element={getPage(path, title)}
-            />
-          ))}
-        </Routes>
+        <Footer />
       </div>
-
-      <Footer />
-
     </BrowserRouter>
   )
 }
