@@ -1,6 +1,10 @@
+import ForgotPassword from './container/ForgotPassword'
+import MyBookings from './container/MyBookings'
 import About from "./pages/About";
 import FAQ from "./pages/FAQ";
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import Footer from './component/Footer'
+import CarDetails from './container/CarDetails'
 import CarList from './container/CarList'
 import Home from './pages/Home'
 
@@ -30,10 +34,21 @@ function PlaceholderPage({ title }: { title: string }) {  return (
   )
 }
 
+// Returns the real page if it is ready, otherwise the placeholder
+function getPage(path: string, title: string) {
+  if (path === '/') return <Home />
+  if (path === '/faq') return <FAQ />
+  if (path === '/about-us') return <About />
+  if (path === '/cars') return <CarList />
+  if (path === '/cars/:id') return <CarDetails />
+  if (path === '/my-booking') return <MyBookings />
+  if (path === '/forgot-password') return <ForgotPassword />
+  return <PlaceholderPage title={title} />
+}
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50">
+      <div className="flex min-h-screen flex-col bg-cream">
         <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
           {pages.map(([path, title]) =>
             path.includes(':') ? null : (
@@ -49,19 +64,13 @@ function App() {
         </nav>
 
         <Routes>
-          {pages.map(([path, title]) => (
-            <Route
-              key={path}
-              path={path}
-              element={
- path === '/' ? <Home /> :
-path === '/cars' ? <CarList /> :
-path === '/faq' ? <FAQ /> :
-path === '/about-us' ? <About /> :
-<PlaceholderPage title={title} />
-}
-            />
-          ))}
+{pages.map(([path, title]) => (
+        <Route
+          key={path}
+          path={path}
+          element={getPage(path, title)}
+        />
+      ))}
         </Routes>
       </div>
     </BrowserRouter>
