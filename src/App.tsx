@@ -1,3 +1,7 @@
+import Home from './container/Home'
+import FAQ from './container/FAQ'
+import About from './container/About'
+
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import Header from './component/Header'
 import Footer from './component/Footer'
@@ -33,8 +37,12 @@ function PlaceholderPage({ title }: { title: string }) {
   )
 }
 
+
 // Returns the real page if it is ready, otherwise the placeholder
 function getPage(path: string, title: string) {
+  if (path === '/') return <Home />
+  if (path === '/faq') return <FAQ />
+  if (path === '/about-us') return <About />
   if (path === '/cars') return <CarList />
   if (path === '/cars/:id') return <CarDetails />
   if (path === '/my-booking') return <MyBookings />
@@ -47,7 +55,7 @@ function App() {
     <BrowserRouter>
       <div className="flex min-h-screen flex-col bg-cream">
         <Header />
-        <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
+        {/* <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
           {pages.map(([path, title]) =>
             path.includes(':') ? null : (
               <Link
@@ -59,7 +67,7 @@ function App() {
               </Link>
             ),
           )}
-        </nav>
+        </nav> */}
 
         <div className="flex-1">
           <Routes>
