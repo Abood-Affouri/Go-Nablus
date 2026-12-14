@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import aboutUsCars from "../assets/about-us-cars.png.png";
+import aboutUsCars from "../assets/cars/about-us-cars.jpeg";
 
 function About() {
   return (

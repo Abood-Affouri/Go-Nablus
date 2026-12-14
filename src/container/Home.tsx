@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import hero from "../assets/hero.png";
-import rangeRover from "../assets/range-rover.png";
-import tesla from "../assets/tesla.png";
-import bmw from "../assets/bmw.png";
+import hero from "../assets/cars/car-1.jpg";
+import rangeRover from "../assets/cars/rang.jpeg";
+import tesla from "../assets/cars/tasle.jpeg";
+import bmw from "../assets/cars/bmw.jpeg";
 function Home() {
     const navigate = useNavigate();
     const [carType, setCarType] = useState("SUV");
