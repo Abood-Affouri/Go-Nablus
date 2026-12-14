@@ -55,7 +55,7 @@ function App() {
     <BrowserRouter>
       <div className="flex min-h-screen flex-col bg-cream">
         <Header />
-        <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
+        {/* <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
           {pages.map(([path, title]) =>
             path.includes(':') ? null : (
               <Link
@@ -67,7 +67,7 @@ function App() {
               </Link>
             ),
           )}
-        </nav>
+        </nav> */}
 
         <div className="flex-1">
           <Routes>

@@ -147,28 +147,7 @@ const filteredQuestions = questions.filter(
 
 </div>
             </div>
-            {/* <footer className="bg-slate-900 text-white mt-12 -mx-4 -mb-12 px-6 py-6">
-    <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
-
-        <div>
-            <span className="text-amber-400 font-bold">
-                Go Nablus
-            </span>
-
-            <span className="text-gray-400 text-sm ml-3">
-                © 2026 Go Nablus. All rights reserved.
-            </span>
-        </div>
-
-        <div className="flex flex-wrap gap-5 text-sm text-gray-300">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <a href="/cars">Car Fleet</a>
-            <a href="/contact-us">Support</a>
-        </div>
-
-    </div>
-</footer> */}
+           
         </div>
     );
 }
