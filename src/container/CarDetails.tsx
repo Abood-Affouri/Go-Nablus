@@ -84,7 +84,7 @@ const CarDetails = () => {
   const images = [getCarImage(car.id), interiorImage, roadImage]
 
   const handleBookNow = () => {
-    navigate(`/booking?carId=${car.id}&pickup=${pickupDate}&return=${returnDate}`)
+    navigate(`/booking/${car.id}?pickup=${pickupDate}&return=${returnDate}`)
   }
 
   return (
