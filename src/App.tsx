@@ -1,3 +1,4 @@
+import About from "./pages/About";
 import FAQ from "./pages/FAQ";
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import CarList from './container/CarList'
@@ -56,6 +57,7 @@ function App() {
  path === '/' ? <Home /> :
 path === '/cars' ? <CarList /> :
 path === '/faq' ? <FAQ /> :
+path === '/about-us' ? <About /> :
 <PlaceholderPage title={title} />
 }
             />
