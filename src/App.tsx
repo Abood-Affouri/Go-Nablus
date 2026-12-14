@@ -4,7 +4,7 @@ import CarDetails from "./container/CarDetails";
 import CarList from "./container/CarList";
 import ForgotPassword from "./container/ForgotPassword";
 import MyBookings from "./container/MyBookings";
-import Login from "./container/loginPage";
+import Login from "./container/LoginPage";
 import SignUp from "./container/SignUp";
 import ContactUs from "./container/ContactUs";
 
