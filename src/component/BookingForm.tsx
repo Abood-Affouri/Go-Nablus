@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import BookedCar from "./BookedCar";
-import { useCars } from "../hooks/useCars";
+import { useCar } from "../hooks/useCar";
+import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 function BookingForm()
 
 {
+
 
     const [pickDate, setPickDate] = useState("");
     const [returnDate, setReturnDate] = useState("");
@@ -17,28 +20,12 @@ function BookingForm()
     const [email, setEmail] = useState("");
     const [location, setLocation] = useState("");
 
-    const { cars, loading, error } = useCars();
-    const selectedCar=cars[0];
+    const { id } = useParams();
+const navigate = useNavigate();
 
-   const carPrice = selectedCar ? Number(selectedCar.pricePerDay) : 0;
-   if(loading)
-   {
-    return <p>Loading {loading}</p>
-   }
- else if(error)
-   return <p> {error}</p>
+const { car: selectedCar, loading, error } = useCar(id);
 
- if (!selectedCar) 
-    
-    {
-    return <p>No cars available</p>;
-}
-    
-    const total = days * carPrice;
-
-
-
-    const calculateDays=()=> {
+     const calculateDays=()=> {
     if (pickDate && returnDate)
          {
         const start = new Date(pickDate);
@@ -59,30 +46,65 @@ function BookingForm()
     }
 }
 
-
-useEffect(()=>{
+    useEffect(()=>{
         calculateDays();
     },[pickDate,returnDate])
 
 
+   const carPrice = selectedCar ? Number(selectedCar.pricePerDay) : 0;
+   if(loading)
+   {
+    return <p>Loading {loading}</p>
+   }
+ else if(error)
+   return <p> {error}</p>
 
-    function handleSubmit()
-
-     {
-    localStorage.setItem("bookingData", JSON.stringify({
-        name,
-        phone,
-        email,
-        location,
-        pickDate,
-        returnDate,
-        days,
-        carPrice,
-        total,
-        
-        
-     }));
+ if (!selectedCar) 
+    
+    {
+    return <p>No cars available</p>;
 }
+    
+    const total = days * carPrice;
+
+
+
+
+async function handleSubmit() {
+    const bookingData = {
+        customerName: name,
+        carName: selectedCar?.name,
+        pickupDate: pickDate,
+        returnDate: returnDate,
+        totalPrice: String(total),
+        phone: phone,
+        email: email,
+        location: location,
+        days: days
+    };
+
+    try {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/bookings`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bookingData)
+        });
+
+        if (!response.ok) {
+            throw new Error("Booking failed");
+        }
+
+        const savedBooking = await response.json();
+
+        navigate("/booking-confirmation", { state: savedBooking });
+
+    } catch {
+        alert("Could not save booking. Please try again.");
+    }
+}
+    
 
 
     return(

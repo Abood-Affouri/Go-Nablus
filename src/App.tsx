@@ -1,14 +1,10 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import CarList from './container/CarList'
-
+import Booking from './container/Booking';
+import BookingConfirmation from './container/BookingConfirmation';
 
 
 import UserProfile from './container/UserProfile';
-
-
-
-
-
 
 
 
@@ -25,7 +21,7 @@ const pages = [
   ['/cars/:id', 'Car Details'],
   ['/my-booking', 'My Booking'],
   ['/forgot-password', 'Forgot Password'],
-  ['/booking', 'Booking'],
+  ['/booking/:id', 'Booking'],
   ['/profile', 'User Profile'],
   ['/booking-confirmation', 'Booking Confirmation'],
   ['/login', 'Login'],
@@ -65,9 +61,16 @@ function App() {
             <Route
               key={path}
               path={path}
-              element={
-  path === '/cars' ? <CarList /> : <PlaceholderPage title={title} />
-}
+              element=
+              {
+  
+
+         path === '/cars' ? <CarList /> :
+         path === '/booking/:id' ? <Booking /> :
+         path === '/booking-confirmation' ? <BookingConfirmation /> :  <PlaceholderPage title={title} />      
+
+         
+              }
             />
           ))}
         </Routes>

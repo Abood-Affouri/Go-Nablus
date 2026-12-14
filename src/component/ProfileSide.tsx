@@ -31,7 +31,7 @@ return(
         <br/>
         <hr/>
         <br/>
-        <a href="#" className="  text-red-500 hover:underline "> <i className="fa-solid  fa-right-from-bracket ">  </i> Sign Out </a>
+        <a href="#" className="  text-red-500 hover:underline ">  Sign Out </a>
 
     </div>
 

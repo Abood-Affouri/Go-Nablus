@@ -1,29 +1,19 @@
 
 import BookingForm from "../component/BookingForm";
-//import Footer from "../component/Footer";
-import { Navbar } from "../component/Navbar";
+
+
 
 import { useState } from "react";
-import { useEffect } from "react";
+
+import BookedCar from "../component/BookedCar";
 
 
-function Bookings(){
+function Booking(){
 
 return(
 <>
 
-
-<Navbar/>
-
 <BookingForm/>
-
-
-
-
-
-
-
-//.......Footer
 
 
 </>
@@ -32,3 +22,4 @@ return(
 );
 
 }
+export default Booking;

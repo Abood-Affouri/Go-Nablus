@@ -1,11 +1,9 @@
-
+import { useLocation } from "react-router-dom";
 
 function ConfirmationView() {
 
-
-
-
-    const bookingData = JSON.parse(localStorage.getItem("bookingData") || "{}");
+const location = useLocation();
+const bookingData = location.state;
 
 
     return (
@@ -25,7 +23,7 @@ function ConfirmationView() {
 
           <div className="flex flex-col items-center gap-4 pb-5 border-b">
 
-         <h3 className="font-bold text-lg">AUDI  {bookingData.Car}</h3>
+         <h3 className="font-bold text-lg">  {bookingData.carName}</h3>
 
           <p className="text-sm">Car Booking   </p>
                 
@@ -39,7 +37,7 @@ function ConfirmationView() {
                   <p className="text-sm font-bold">
 
 
-                    {bookingData.pickDate}
+                    {bookingData.pickupDate}
                  </p>
 
             </div>
@@ -77,7 +75,7 @@ function ConfirmationView() {
 
             <p className="text-xs">BOOKING NUMBER</p>
 
-          <p className="text-sm font-bold"> {  bookingData.number}
+          <p className="text-sm font-bold"> {  bookingData.id}
 
              </p>
            </div>
@@ -94,7 +92,7 @@ function ConfirmationView() {
 
                  <strong>
 
-             {bookingData.name}
+             {bookingData.customerName}
 
               </strong>
 
@@ -126,14 +124,14 @@ function ConfirmationView() {
               <div>
 
               <p className="text-xs font-bold">TOTAL</p>
-               <strong>   {bookingData.total}</strong>
+               <strong>   {bookingData.totalPrice}</strong>
              <p className="text-xs">Taxes & fees included</p>
 
               </div>
 
-              <strong className="text-2xl">$0</strong>
+            
 
-              </div>
+            </div>
 
              </div>
 

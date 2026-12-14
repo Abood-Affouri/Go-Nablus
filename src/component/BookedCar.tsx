@@ -21,7 +21,7 @@ const BookedCar = ({ days, carPrice ,handleSubmit,selectedCar}:any) => {
         <>
             <div className="flex-1 bg-white p-4 rounded-xl flex flex-col gap-4">
 
-                <img src={selectedCar.img} alt="cars"  className="w-full h-50 rounded-lg" />
+                <img src={selectedCar.image} alt="cars"  className="w-full h-50 rounded-lg" />
 
 
 

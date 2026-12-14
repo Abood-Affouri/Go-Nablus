@@ -1,5 +1,5 @@
 import type { Car } from '../types/car'
-
+import { Link } from 'react-router-dom'
 type CarCardProps = {
   car: Car
   isFavorite: boolean
