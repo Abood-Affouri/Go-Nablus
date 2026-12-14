@@ -1,6 +1,6 @@
-import BookedCar from "../component/BookedCar";
+
 import BookingForm from "../component/BookingForm";
-import Footer from "../component/Footer";
+//import Footer from "../component/Footer";
 import { Navbar } from "../component/Navbar";
 
 import { useState } from "react";
@@ -17,13 +17,13 @@ return(
 
 <BookingForm/>
 
-<BookedCar/>
 
 
 
 
 
-<Footer/>
+
+//.......Footer
 
 
 </>

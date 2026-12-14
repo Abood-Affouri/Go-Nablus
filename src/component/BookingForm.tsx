@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useEffect } from "react";
 import BookedCar from "./BookedCar";
+import { useCars } from "../hooks/useCars";
 
 function BookingForm()
 
@@ -12,15 +13,29 @@ function BookingForm()
     const [days, setDays] = useState(0);
 
     const [name, setName] = useState("");
-const [phone, setPhone] = useState("");
-const [email, setEmail] = useState("");
-const [location, setLocation] = useState("");
+    const [phone, setPhone] = useState("");
+    const [email, setEmail] = useState("");
+    const [location, setLocation] = useState("");
 
-    const carPrice = 85;
+    const { cars, loading, error } = useCars();
+    const selectedCar=cars[0];
+
+   const carPrice = selectedCar ? Number(selectedCar.pricePerDay) : 0;
+   if(loading)
+   {
+    return <p>Loading {loading}</p>
+   }
+ else if(error)
+   return <p> {error}</p>
+
+ if (!selectedCar) 
+    
+    {
+    return <p>No cars available</p>;
+}
+    
     const total = days * carPrice;
 
-
-    
 
 
     const calculateDays=()=> {
@@ -44,6 +59,7 @@ const [location, setLocation] = useState("");
     }
 }
 
+
 useEffect(()=>{
         calculateDays();
     },[pickDate,returnDate])
@@ -51,6 +67,7 @@ useEffect(()=>{
 
 
     function handleSubmit()
+
      {
     localStorage.setItem("bookingData", JSON.stringify({
         name,
@@ -61,7 +78,9 @@ useEffect(()=>{
         returnDate,
         days,
         carPrice,
-        total
+        total,
+        
+        
      }));
 }
 
@@ -153,7 +172,7 @@ useEffect(()=>{
 
 </div>
 
-<BookedCar handleSubmit={handleSubmit} days={days} carPrice={carPrice}/>
+<BookedCar handleSubmit={handleSubmit} days={days} carPrice={carPrice} selectedCar={selectedCar} />
 
 
 

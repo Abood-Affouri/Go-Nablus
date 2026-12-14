@@ -4,7 +4,7 @@ type BookedCarProps = {
     carPrice: number;
 };
 
-const BookedCar = ({ days, carPrice ,handleSubmit}:any) => {
+const BookedCar = ({ days, carPrice ,handleSubmit,selectedCar}:any) => {
 
  /*   type BookedCarProps = {
     days: number;
@@ -21,11 +21,11 @@ const BookedCar = ({ days, carPrice ,handleSubmit}:any) => {
         <>
             <div className="flex-1 bg-white p-4 rounded-xl flex flex-col gap-4">
 
-                <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800" alt="audi"className="w-full h-50 rounded-lg" />
+                <img src={selectedCar.img} alt="cars"  className="w-full h-50 rounded-lg" />
 
 
 
-                <h2 className=" text-[26px] font-bold">AUDI</h2>
+                <h2 className=" text-[26px] font-bold"> {selectedCar.name}</h2>
                 <p>Price: {carPrice} / day</p>
 
                 <p>rental duration: {days} days</p>

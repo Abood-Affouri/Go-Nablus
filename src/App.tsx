@@ -1,8 +1,6 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import CarList from './container/CarList'
 
-import { Navbar } from './component/Navbar';
-
 
 
 import UserProfile from './container/UserProfile';
@@ -63,19 +61,16 @@ function App() {
         </nav>
 
         <Routes>
-  {pages.map(([path, title]) => (
-    <Route
-      key={path}
-      path={path}
-      element={
-        path === '/cars' ? <CarList /> :
-        path === '/profile' ? <UserProfile /> :
-        <PlaceholderPage title={title} />
-      }
-    />
-  ))}
-</Routes>
-      
+          {pages.map(([path, title]) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+  path === '/cars' ? <CarList /> : <PlaceholderPage title={title} />
+}
+            />
+          ))}
+        </Routes>
       </div>
     </BrowserRouter>
 
