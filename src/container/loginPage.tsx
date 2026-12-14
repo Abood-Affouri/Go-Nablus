@@ -1,10 +1,12 @@
-import carLogin from "../src/assets/carLogin.png";
+import carLogin from "../assets/carLogin.png";
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
+import { Link, useNavigate } from "react-router-dom";
 import AuthImage from "../component/AuthImage";
 
 function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,7 +25,7 @@ function Login() {
       );
 
       console.log("Logged in user :", userCredential.user.uid);
-      window.location.href = "/home";
+      navigate("/");
     } catch (error) {
       setError("Email or Password is incorrect.");
     } finally {
@@ -48,7 +50,6 @@ function Login() {
 
           <form onSubmit={handleSubmit} className="flex flex-col">
             {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
-
             <label className="text-sm font-medium text-gray-700 mb-2">
               Email
             </label>
@@ -60,7 +61,6 @@ function Login() {
               required
               className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-amber-500"
             />
-
             <label className="text-sm font-medium text-gray-700 mb-2">
               Password
             </label>
@@ -72,13 +72,13 @@ function Login() {
               required
               className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5  outline-none focus:bg-white focus:border-amber-500"
             />
-            <a
-              //link forgotpassword Page
-              href="# "
+            <Link
+              to="/forgot-password"
               className="text-sm text-amber-600 hover:underline text-right mt-2 mb-6 font-medium"
             >
               Forgot password?
-            </a>
+            </Link>
+
             <button
               type="submit"
               disabled={loading}
@@ -88,13 +88,12 @@ function Login() {
             </button>
             <p className="mt-6 text-center text-sm text-gray-600">
               New here?{" "}
-              <a
-                //link sign-up Page
-                href="#"
+              <Link
+                to="/signup"
                 className="text-amber-600 font-semibold hover:underline cursor-pointer"
               >
-                Sign up
-              </a>
+                Sign Up
+              </Link>
             </p>
           </form>
         </div>

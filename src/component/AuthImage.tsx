@@ -6,7 +6,7 @@ type AuthImageProps = {
 
 function AuthImage({ imageSrc, altText, title }: AuthImageProps) {
   return (
-    <div className="relative rounded-2xl h-[500px] flex-1 overflow-hidden">
+    <div className="relative rounded-2xl min-h-[450px] flex-1 overflow-hidden">
       <img
         src={imageSrc}
         alt={altText}
