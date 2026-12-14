@@ -147,7 +147,7 @@ const filteredQuestions = questions.filter(
 
 </div>
             </div>
-            <footer className="bg-slate-900 text-white mt-12 -mx-4 -mb-12 px-6 py-6">
+            {/* <footer className="bg-slate-900 text-white mt-12 -mx-4 -mb-12 px-6 py-6">
     <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
 
         <div>
@@ -168,7 +168,7 @@ const filteredQuestions = questions.filter(
         </div>
 
     </div>
-</footer>
+</footer> */}
         </div>
     );
 }
