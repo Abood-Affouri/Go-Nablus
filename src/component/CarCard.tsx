@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import type { Car } from '../types/car'
+import { getCarImage } from '../utils/carImages'
 
 type CarCardProps = {
   car: Car
@@ -10,14 +12,18 @@ const CarCard = ({ car, isFavorite, onToggleFavorite }: CarCardProps) => {
   return (
     <article className="overflow-hidden rounded-xl bg-white shadow">
       <img
-        src={car.image}
+        src={getCarImage(car.id)}
         alt={car.name}
         className="h-48 w-full object-cover"
       />
 
       <div className="p-4">
         <div className="flex items-start justify-between">
-          <h2 className="text-xl font-bold">{car.name}</h2>
+          <h2 className="text-xl font-bold">
+            <Link to={`/cars/${car.id}`} className="hover:underline">
+              {car.name}
+            </Link>
+          </h2>
           <button
             type="button"
             onClick={() => onToggleFavorite(car.id)}
