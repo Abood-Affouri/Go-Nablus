@@ -1,4 +1,5 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import Header from './component/Header'
 import Footer from './component/Footer'
 import CarDetails from './container/CarDetails'
 import CarList from './container/CarList'
@@ -44,6 +45,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="flex min-h-screen flex-col bg-cream">
+        <Header />
         <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
           {pages.map(([path, title]) =>
             path.includes(':') ? null : (
