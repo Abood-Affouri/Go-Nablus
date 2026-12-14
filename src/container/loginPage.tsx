@@ -1,12 +1,34 @@
 import carLogin from "../src/assets/carLogin.png";
 import { useState } from "react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase";
+import AuthImage from "../component/AuthImage";
+
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    console.log("Email:", email, "Password:", password);
+    setError("");
+    setLoading(true);
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+
+      console.log("Logged in user :", userCredential.user.uid);
+      window.location.href = "/home";
+    } catch (error) {
+      setError("Email or Password is incorrect.");
+    } finally {
+      setLoading(false);
+    }
   }
   return (
     //main page
@@ -14,22 +36,19 @@ function Login() {
       {/*Main container*/}
       <div className="max-w-5xl w-full flex flex-col md:flex-row gap-8">
         {/*image-side*/}
-        <div className="relative rounded-2xl h-[500px] flex-1 overflow-hidden">
-          <img
-            src={carLogin}
-            alt="carPhoto"
-            className="w-full h-full object-cover"
-          />
-          <h2 className="absolute bottom-8 left-8 text-3xl font-bold text-white">
-            Your Road Starts Here.
-          </h2>
-        </div>
+        <AuthImage
+          imageSrc={carLogin}
+          altText="Car on the road"
+          title="Your Road Starts Here"
+        />
         {/*Login-side*/}
         <div className="bg-white rounded-2xl p-8 shadow-sm flex-1">
           <h1 className="font-bold text-3xl text-[#0f2a44]">Welcome Back</h1>
           <p className="text-gray-500 mt-2 mb-8">Log in to book your car.</p>
 
           <form onSubmit={handleSubmit} className="flex flex-col">
+            {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
+
             <label className="text-sm font-medium text-gray-700 mb-2">
               Email
             </label>
@@ -62,9 +81,10 @@ function Login() {
             </a>
             <button
               type="submit"
+              disabled={loading}
               className="w-full bg-amber-500 text-white rounded-xl py-3.5 hover:bg-amber-600 font-semibold transition cursor-pointer"
             >
-              Login
+              {loading ? "Logging in ..." : "Login"}
             </button>
             <p className="mt-6 text-center text-sm text-gray-600">
               New here?{" "}
