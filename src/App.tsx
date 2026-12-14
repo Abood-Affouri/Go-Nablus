@@ -16,7 +16,7 @@ const pages = [
   ['/cars/:id', 'Car Details'],
   ['/my-booking', 'My Booking'],
   ['/forgot-password', 'Forgot Password'],
-  ['/booking', 'Booking'],
+  ['/booking/:id', 'Booking'],
   ['/profile', 'User Profile'],
   ['/booking-confirmation', 'Booking Confirmation'],
   ['/login', 'Login'],
@@ -24,7 +24,8 @@ const pages = [
   ['/contact-us', 'Contact Us'],
 ]
 
-function PlaceholderPage({ title }: { title: string }) {  return (
+function PlaceholderPage({ title }: { title: string }) {
+  return (
     <main className="mx-auto max-w-6xl p-8">
       <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
       <p className="mt-2 text-slate-600">هذه الصفحة جاهزة لإضافة التصميم والمحتوى.</p>
