@@ -63,14 +63,14 @@ const Header = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-full border border-navy px-6 py-2.5 font-medium text-navy transition-colors hover:bg-navy hover:text-white"
+                className="rounded-full border border-navy px-4 py-2.5 font-medium text-navy transition-colors hover:bg-navy hover:text-white sm:px-6"
               >
                 Logout
               </button>
             ) : (
               <Link
                 to="/login"
-                className="rounded-full bg-brand px-6 py-2.5 font-medium text-white shadow-sm transition-colors hover:bg-brand-dark"
+                className="rounded-full bg-brand px-4 py-2.5 font-medium text-white shadow-sm transition-colors hover:bg-brand-dark sm:px-6"
               >
                 Login
               </Link>
