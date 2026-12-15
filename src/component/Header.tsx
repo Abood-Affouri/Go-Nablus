@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import { CarIcon } from './Icons'
 
 const links = [
@@ -12,6 +13,13 @@ const links = [
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const { user, loading, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    await logout()
+    navigate('/')
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
@@ -40,12 +48,23 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            to="/login"
-            className="rounded-full bg-brand px-6 py-2.5 font-medium text-white shadow-sm transition-colors hover:bg-brand-dark"
-          >
-            Login
-          </Link>
+          {!loading &&
+            (user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-full border border-navy px-6 py-2.5 font-medium text-navy transition-colors hover:bg-navy hover:text-white"
+              >
+                Logout
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className="rounded-full bg-brand px-6 py-2.5 font-medium text-white shadow-sm transition-colors hover:bg-brand-dark"
+              >
+                Login
+              </Link>
+            ))}
 
           <button
             type="button"
