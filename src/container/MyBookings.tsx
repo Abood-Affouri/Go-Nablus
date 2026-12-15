@@ -10,13 +10,11 @@ const MyBookings = () => {
   const [activeTab, setActiveTab] = useState<Tab>('upcoming')
 
   // A booking is "upcoming" if its pick-up date has not passed yet
-  const today = new Date()
+  const today = new Date().toLocaleDateString('en-CA')
   const upcomingBookings = bookings.filter(
-    (booking) => new Date(booking.pickupDate) >= today,
+    (booking) => booking.pickupDate >= today,
   )
-  const pastBookings = bookings.filter(
-    (booking) => new Date(booking.pickupDate) < today,
-  )
+  const pastBookings = bookings.filter((booking) => booking.pickupDate < today)
 
   const shownBookings =
     activeTab === 'upcoming' ? upcomingBookings : pastBookings
