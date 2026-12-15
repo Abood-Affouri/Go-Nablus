@@ -78,7 +78,7 @@ function SignUp() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-brand"
             />
 
             <label
@@ -95,7 +95,7 @@ function SignUp() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-brand"
             />
 
             <label
@@ -112,7 +112,7 @@ function SignUp() {
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-brand"
             />
 
             <label
@@ -129,7 +129,7 @@ function SignUp() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-brand"
             />
 
             <label
@@ -146,7 +146,7 @@ function SignUp() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-6 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-6 outline-none focus:bg-white focus:border-brand"
             />
 
             <button
@@ -160,7 +160,7 @@ function SignUp() {
               Already have an account?{' '}
               <Link
                 to="/login"
-                className="text-amber-600 font-semibold hover:underline"
+                className="text-brand-dark font-semibold hover:underline"
               >
                 Login
               </Link>

@@ -18,12 +18,7 @@ function Login() {
     setLoading(true)
 
     try {
-      const userCredential = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password,
-      )
-
+      await signInWithEmailAndPassword(auth, email, password)
       navigate('/')
     } catch {
       setError('Email or Password is incorrect.')
@@ -61,7 +56,7 @@ function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 mb-4 outline-none focus:bg-white focus:border-brand"
             />
 
             <label className="text-sm font-medium text-gray-700 mb-2">
@@ -73,12 +68,12 @@ function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 outline-none focus:bg-white focus:border-amber-500"
+              className="w-full rounded-xl bg-gray-50 border border-gray-200 p-3.5 outline-none focus:bg-white focus:border-brand"
             />
 
             <Link
               to="/forgot-password"
-              className="text-sm text-amber-600 hover:underline text-right mt-2 mb-6 font-medium"
+              className="text-sm text-brand-dark hover:underline text-right mt-2 mb-6 font-medium"
             >
               Forgot password?
             </Link>
@@ -95,7 +90,7 @@ function Login() {
               New here?{' '}
               <Link
                 to="/signup"
-                className="text-amber-600 font-semibold hover:underline cursor-pointer"
+                className="text-brand-dark font-semibold hover:underline cursor-pointer"
               >
                 Sign Up
               </Link>

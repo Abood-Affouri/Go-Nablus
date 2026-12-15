@@ -1,8 +1,8 @@
 type AuthImageProps = {
-  imageSrc: string;
-  altText: string;
-  title: string;
-};
+  imageSrc: string
+  altText: string
+  title: string
+}
 
 function AuthImage({ imageSrc, altText, title }: AuthImageProps) {
   return (
@@ -17,7 +17,7 @@ function AuthImage({ imageSrc, altText, title }: AuthImageProps) {
         {title}
       </h2>
     </div>
-  );
+  )
 }
 
-export default AuthImage;
+export default AuthImage
