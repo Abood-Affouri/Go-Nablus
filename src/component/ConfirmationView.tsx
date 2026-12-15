@@ -4,6 +4,21 @@ function ConfirmationView() {
   const location = useLocation()
   const bookingData = location.state
 
+  if (!bookingData) {
+    return (
+      <div className="flex flex-col items-center gap-4 p-10 text-center text-navy">
+        <h1 className="text-2xl font-bold">No booking to show</h1>
+        <p className="text-sm text-gray-500">Choose a car and book it first.</p>
+        <Link
+          to="/cars"
+          className="rounded-lg bg-brand px-6 py-3 text-sm text-white hover:bg-brand-dark"
+        >
+          Browse cars
+        </Link>
+      </div>
+    )
+  }
+
   return (
     <>
       <div className="flex flex-col items-center text-center p-6 text-navy">
