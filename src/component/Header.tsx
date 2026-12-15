@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { CarIcon } from './Icons'
+import { CarIcon, UserIcon } from './Icons'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -48,6 +48,16 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center gap-3">
+          {!loading && user && (
+            <Link
+              to="/profile"
+              className="hidden items-center gap-2 font-medium text-navy transition-colors hover:text-brand-dark sm:flex"
+            >
+              <UserIcon className="h-5 w-5" />
+              My Account
+            </Link>
+          )}
+
           {!loading &&
             (user ? (
               <button
@@ -94,6 +104,20 @@ const Header = () => {
               {link.label}
             </NavLink>
           ))}
+
+          {user && (
+            <NavLink
+              to="/profile"
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) =>
+                isActive
+                  ? 'border-t border-gray-100 py-3 font-semibold text-brand'
+                  : 'border-t border-gray-100 py-3 font-medium text-slate-600'
+              }
+            >
+              My Account
+            </NavLink>
+          )}
         </nav>
       )}
     </header>
