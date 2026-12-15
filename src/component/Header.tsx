@@ -17,8 +17,8 @@ const Header = () => {
   const navigate = useNavigate()
 
   const handleLogout = async () => {
-    await logout()
     navigate('/')
+    await logout()
   }
 
   return (
