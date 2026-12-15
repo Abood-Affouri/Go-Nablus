@@ -1,122 +1,134 @@
-import { useState } from "react";
 
+import { useState } from 'react'
+import type { ChangeEvent, FormEvent } from 'react'
+import { UserIcon } from './Icons'
 
+const inputClass =
+    'w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-800 transition-colors focus:border-navy focus:bg-white focus:outline-none'
 
-function Userprofileform(){
+const labelClass = 'text-sm font-medium text-gray-700'
 
-const[name,setName]=useState("");
-const[phone,setPhone]=useState("");
-const[address,setAddress]=useState("");
-const[email,setEmail]=useState("");
-const[profileimg,setProfileimg]=useState("https://www.istockphoto.com/illustrations/profile-picture");
+function Userprofileform() {
+    const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [phone, setPhone] = useState('')
+    const [address, setAddress] = useState('')
+    const [profileImg, setProfileImg] = useState('')
+    const [saved, setSaved] = useState(false)
 
+    function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0]
 
-function handleImageChange(e: any) 
-{
-    const file = e.target.files[0];
-
-    if (file) {
-        setProfileimg(URL.createObjectURL(file));
+        if (file) {
+            setProfileImg(URL.createObjectURL(file))
+        }
     }
+
+    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault()
+        setSaved(true)
+    }
+
+    return (
+        <section className="rounded-2xl bg-white p-8 shadow-sm lg:p-10">
+            <div className="mb-10 flex items-center gap-6">
+                {profileImg ? (
+                    <img
+                        src={profileImg}
+                        alt="Profile photo"
+                        className="h-24 w-24 rounded-full object-cover shadow-sm"
+                    />
+                ) : (
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+                        <UserIcon className="h-10 w-10" />
+                    </div>
+                )}
+
+                <label className="cursor-pointer text-sm font-medium text-brand-dark underline">
+                    Change photo
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        className="hidden"
+                    />
+                </label>
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="name" className={labelClass}>
+                        Full name
+                    </label>
+                    <input
+                        id="name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Enter your full name"
+                        required
+                        className={inputClass}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="email" className={labelClass}>
+                        Email
+                    </label>
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Enter your email address"
+                        required
+                        className={inputClass}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="phone" className={labelClass}>
+                        Phone number
+                    </label>
+                    <input
+                        id="phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Enter your phone number"
+                        required
+                        className={inputClass}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="address" className={labelClass}>
+                        Address
+                    </label>
+                    <input
+                        id="address"
+                        type="text"
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                        placeholder="Enter your address"
+                        required
+                        className={inputClass}
+                    />
+                </div>
+
+                {saved && <p className="text-sm text-green-700">Changes saved.</p>}
+
+                <div className="pt-2">
+                    <button
+                        type="submit"
+                        className="rounded-xl bg-brand px-8 py-3.5 font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark"
+                    >
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </section>
+    )
 }
 
-
-
- function handleSubmit(e:any)
- { 
-
-e.preventDefault();
-const userProfileData={name,phone,address,email};
-console.log(userProfileData);
-
-
-}
-
-
-
-
-    return(
-<>
-
-
-
-<div className="flex flex-col items-center mb-6 gap-3">
-
-    <img
-        src={profileimg}
-        alt="personal profile photo"
-        className="w-28 h-28 rounded-full shadow-md  "
-    />
-
-    <label className="bg-[#0F2A44] text-white px-5 py-2 rounded-lg cursor-pointer hover:bg-[#183D5C] transition">
-        Change Profile Photo
-
-        <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            className="hidden"
-        />
-    </label>
-
-</div>
-
-
-
-
-<form action="\register "  method="post"  onSubmit={handleSubmit} className=" rounded-[14px] bg-white mt-4 p-4 md:p-6 w-full md:w-2/3 lg:w-1/2 flex flex-col gap-4 ">
-        <div className="p-4 text-sm"  >
-        <label htmlFor="name"  > Full Name  </label>
-        <br></br>
-        
-
-
-        <input type="text" name="name" id="name" value={name} onChange={(e)=>setName(e.target.value)} placeholder="Enter your Full Name" required/>
-
-        </div>
-
-        <div className="p-4 text-sm">
-        <label htmlFor="email">Email   </label>
-            <br></br>
-
-
-        <input type="email" id="email" name="email" placeholder="Enter your email address" value={email} onChange={(e)=>setEmail(e.target.value)}  required/>
-
-        </div>
-
-        <div className="p-4 text-sm ">
-
-
-        <label htmlFor="phone">Phone Number </label>
-            <br></br>
-
-
-        <input type="tel" name="phone" id="phone" placeholder="Enter your phone number" value={phone} onChange={(e)=>setPhone((e).target.value)} required/>
-
-        </div>
-
-        <div className="p-4  text-sm ">
-        <label htmlFor="address">Address  </label>
-
-
-            <br></br>
-        <input type="text" name="address" id="address" placeholder="Enter your address" value={address} onChange={(e)=>setAddress(e.target.value)} required/>
-        </div>
-
-
-<button type="submit" className=" bg-[#F5A623] rounded-xl p-2 m-4 w-[140px]"> Save Changes </button>
-
-    </form>
-
-
-
-
-</>
-
-    );
-
-
-
-}
-
-export default Userprofileform;
+export default Userprofileform

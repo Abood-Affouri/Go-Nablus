@@ -1,4 +1,3 @@
-
 import BookingForm from "../component/BookingForm";
 
 
@@ -8,18 +7,18 @@ import { useState } from "react";
 import BookedCar from "../component/BookedCar";
 
 
-function Booking(){
+function Booking() {
 
-return(
-<>
+    return (
+        <>
 
-<BookingForm/>
-
-
-</>
+            <BookingForm />
 
 
-);
+        </>
+
+
+    );
 
 }
 export default Booking;

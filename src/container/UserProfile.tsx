@@ -1,38 +1,19 @@
+import AccountSidebar from '../component/AccountSidebar'
+import Userprofileform from '../component/Userprofileform'
 
-import Userprofileform from "../component/Userprofileform";
+function UserProfile() {
+    return (
+        <main className="mx-auto max-w-[1504px] px-4 py-10 sm:px-8">
+            <h1 className="mb-8 text-3xl font-bold tracking-tight text-navy">
+                My Profile
+            </h1>
 
-
-
-import ProfileSide from "../component/ProfileSide";
-
-
-
-
-
-
-
-function UserProfile(){
-    return(
-        <>
-        
-
-        <h1 className="text-3xl font-bold    text-[#0F2A44]    m-8">My Profile</h1>
-
-        <div className="flex flex-col md:flex-row gap-6 m-8 flex-1 items-start ">
-        <Userprofileform/>
-
-        <ProfileSide/>
-
-        
-        </div>
-        
-
-        
-        </>
-    );
-
-
-
+            <div className="grid items-start gap-10 md:grid-cols-[320px_1fr]">
+                <AccountSidebar />
+                <Userprofileform />
+            </div>
+        </main>
+    )
 }
 
-export default UserProfile;
+export default UserProfile

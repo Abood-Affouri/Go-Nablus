@@ -1,21 +1,19 @@
-
-
 import ConfirmationView from "../component/ConfirmationView";
 
 
-const BookingConfirmation=()=>{
+const BookingConfirmation = () => {
 
 
-    return(
+    return (
         <>
-        
-
-        <ConfirmationView/>
-
-    
 
 
-        
+            <ConfirmationView />
+
+
+
+
+
         </>
     )
 }
