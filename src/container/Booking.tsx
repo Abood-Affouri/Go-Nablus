@@ -1,24 +1,14 @@
-import BookingForm from "../component/BookingForm";
+import BookingForm from '../component/BookingForm'
 
+import { useState } from 'react'
 
-
-import { useState } from "react";
-
-import BookedCar from "../component/BookedCar";
-
+import BookedCar from '../component/BookedCar'
 
 function Booking() {
-
-    return (
-        <>
-
-            <BookingForm />
-
-
-        </>
-
-
-    );
-
+  return (
+    <>
+      <BookingForm />
+    </>
+  )
 }
-export default Booking;
+export default Booking

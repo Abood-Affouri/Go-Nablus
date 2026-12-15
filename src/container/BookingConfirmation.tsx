@@ -1,20 +1,10 @@
-import ConfirmationView from "../component/ConfirmationView";
-
+import ConfirmationView from '../component/ConfirmationView'
 
 const BookingConfirmation = () => {
-
-
-    return (
-        <>
-
-
-            <ConfirmationView />
-
-
-
-
-
-        </>
-    )
+  return (
+    <>
+      <ConfirmationView />
+    </>
+  )
 }
-export default BookingConfirmation;
+export default BookingConfirmation
