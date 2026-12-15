@@ -11,10 +11,15 @@ const MyBookings = () => {
 
   // A booking is "upcoming" if its pick-up date has not passed yet
   const today = new Date()
-  const upcomingBookings = bookings.filter((booking) => new Date(booking.pickupDate) >= today)
-  const pastBookings = bookings.filter((booking) => new Date(booking.pickupDate) < today)
+  const upcomingBookings = bookings.filter(
+    (booking) => new Date(booking.pickupDate) >= today,
+  )
+  const pastBookings = bookings.filter(
+    (booking) => new Date(booking.pickupDate) < today,
+  )
 
-  const shownBookings = activeTab === 'upcoming' ? upcomingBookings : pastBookings
+  const shownBookings =
+    activeTab === 'upcoming' ? upcomingBookings : pastBookings
 
   const tabClass = (tab: Tab) =>
     activeTab === tab
@@ -25,15 +30,23 @@ const MyBookings = () => {
     <main className="px-4 py-12 sm:px-8">
       <h1 className="text-4xl font-bold sm:text-5xl">My Bookings</h1>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[320px_1fr]">
+      <div className="mt-10 grid gap-10 md:grid-cols-[320px_minmax(0,1fr)]">
         <AccountSidebar />
 
         <section>
           <div className="flex gap-10 border-b-2 border-stone-200 text-2xl">
-            <button type="button" onClick={() => setActiveTab('upcoming')} className={tabClass('upcoming')}>
+            <button
+              type="button"
+              onClick={() => setActiveTab('upcoming')}
+              className={tabClass('upcoming')}
+            >
               Upcoming
             </button>
-            <button type="button" onClick={() => setActiveTab('past')} className={tabClass('past')}>
+            <button
+              type="button"
+              onClick={() => setActiveTab('past')}
+              className={tabClass('past')}
+            >
               Past
             </button>
           </div>
@@ -44,11 +57,17 @@ const MyBookings = () => {
             {error && <p className="text-red-600">{error}</p>}
 
             {!loading && !error && shownBookings.length === 0 && (
-              <p className="text-slate-500">You have no {activeTab} bookings.</p>
+              <p className="text-slate-500">
+                You have no {activeTab} bookings.
+              </p>
             )}
 
             {shownBookings.map((booking) => (
-              <BookingCard key={booking.id} booking={booking} isPast={activeTab === 'past'} />
+              <BookingCard
+                key={booking.id}
+                booking={booking}
+                isPast={activeTab === 'past'}
+              />
             ))}
           </div>
         </section>
