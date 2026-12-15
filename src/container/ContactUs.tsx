@@ -1,30 +1,23 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { useState } from 'react'
+import { Phone, Mail, MapPin } from 'lucide-react'
 
 function ContactUs() {
-  const navigate = useNavigate();
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+  const [submitted, setSubmitted] = useState(false)
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
+    e.preventDefault()
 
-    console.log({ name, email, message });
-
-    setSubmitted(true);
+    setSubmitted(true)
   }
 
   return (
-    <main className="min-h-screen bg-[#fbf9f5] text-[#1b1c1a] py-14">
+    <main className="min-h-screen bg-cream text-[#1b1c1a] py-14">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-[#0f2a44]">
-            We're Here to help.
-          </h1>
+          <h1 className="text-4xl font-bold text-navy">We're Here to help.</h1>
           <p className="text-gray-600 mt-3">
             Send us a message and we will reply soon.
           </p>
@@ -41,8 +34,8 @@ function ContactUs() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full bg-[#f5f3ef] rounded-xl  p-3 outline-none mb-5"
-              ></input>
+                className="w-full bg-[#f5f3ef] rounded-xl p-3 outline-none mb-5"
+              />
 
               <label className="block mb-2 font-medium">Email</label>
 
@@ -54,7 +47,9 @@ function ContactUs() {
                 required
                 className="w-full bg-[#f5f3ef] rounded-xl p-3 outline-none mb-5"
               />
+
               <label className="block mb-2 font-medium">Message</label>
+
               <textarea
                 placeholder="Write your message here..."
                 value={message}
@@ -62,11 +57,12 @@ function ContactUs() {
                 required
                 className="w-full h-36 bg-[#f5f3ef] rounded-xl p-3 outline-none resize-none mb-5"
               />
+
               <button
                 type="submit"
-                className="w-full bg-[#f59e0b] hover:bg-[#d97706] text-white font-semibold p-4 rounded-xl"
+                className="w-full bg-brand hover:bg-brand-dark text-white font-semibold p-4 rounded-xl"
               >
-                {submitted ? "Message Sent" : "Send Message →"}{" "}
+                {submitted ? 'Message Sent' : 'Send Message →'}
               </button>
             </form>
           </div>
@@ -74,7 +70,7 @@ function ContactUs() {
           <div className="flex-1 flex flex-col justify-center gap-10">
             <div className="flex items-center gap-4">
               <div className="bg-[#fef3c7] p-3 rounded-xl">
-                <Phone size={24} className="text-[#d97706]" />
+                <Phone size={24} className="text-brand-dark" />
               </div>
 
               <div>
@@ -85,7 +81,7 @@ function ContactUs() {
 
             <div className="flex items-center gap-4">
               <div className="bg-[#fef3c7] p-3 rounded-xl">
-                <Mail size={24} className="text-[#d97706]" />
+                <Mail size={24} className="text-brand-dark" />
               </div>
 
               <div>
@@ -96,7 +92,7 @@ function ContactUs() {
 
             <div className="flex items-center gap-4">
               <div className="bg-[#fef3c7] p-3 rounded-xl">
-                <MapPin size={24} className="text-[#d97706]" />
+                <MapPin size={24} className="text-brand-dark" />
               </div>
 
               <div>
@@ -108,7 +104,7 @@ function ContactUs() {
         </div>
       </div>
     </main>
-  );
+  )
 }
 
-export default ContactUs;
+export default ContactUs

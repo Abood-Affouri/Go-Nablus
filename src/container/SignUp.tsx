@@ -1,25 +1,25 @@
-import AuthImage from "../component/AuthImage";
-import carSignUp from "../assets/carSignUp.png";
-import { useState } from "react";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
-import { auth, db } from "../firebase";
-import { Link, useNavigate } from "react-router-dom";
+import AuthImage from '../component/AuthImage'
+import carSignUp from '../assets/carSignUp.png'
+import { useState } from 'react'
+import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { doc, setDoc } from 'firebase/firestore'
+import { auth, db } from '../firebase'
+import { Link, useNavigate } from 'react-router-dom'
 
 function SignUp() {
-  const navigate = useNavigate();
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const navigate = useNavigate()
+  const [fullName, setFullName] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
 
   async function handleSubmit(e: React.SubmitEvent) {
-    e.preventDefault();
+    e.preventDefault()
 
     if (password !== confirmPassword) {
-      alert("Passwords do not match!");
-      return;
+      alert('Passwords do not match!')
+      return
     }
 
     try {
@@ -28,28 +28,28 @@ function SignUp() {
         auth,
         email,
         password,
-      );
+      )
 
       // 2. Get the user's UID
-      const user = userCredential.user;
+      const user = userCredential.user
 
       // 3. Save user information in Firestore
-      await setDoc(doc(db, "users", user.uid), {
+      await setDoc(doc(db, 'users', user.uid), {
         fullName: fullName,
         email: email,
         phone: phone,
-      });
-      navigate("/");
+      })
 
-      alert("Account created successfully!");
+      alert('Account created successfully!')
+      navigate('/')
     } catch (error) {
-      console.error(error);
-      alert("Something went wrong. Please try again.");
+      console.error(error)
+      alert('Something went wrong. Please try again.')
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#fbf9f5] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-cream flex items-center justify-center p-6">
       <div className="max-w-5xl w-full flex flex-col md:flex-row gap-8">
         {/* Image Side */}
         <AuthImage
@@ -60,9 +60,7 @@ function SignUp() {
 
         {/* SignUp Side */}
         <div className="bg-white rounded-2xl p-8 shadow-sm border border-black/5 flex-1">
-          <h1 className="font-bold text-3xl text-[#0f2a44]">
-            Create Your Account
-          </h1>
+          <h1 className="font-bold text-3xl text-navy">Create Your Account</h1>
           <p className="text-gray-500 mt-2 mb-8">It only takes a minute.</p>
 
           <form className="flex flex-col" onSubmit={handleSubmit}>
@@ -153,13 +151,13 @@ function SignUp() {
 
             <button
               type="submit"
-              className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3.5 rounded-xl transition cursor-pointer"
+              className="w-full bg-brand hover:bg-brand-dark text-white font-semibold py-3.5 rounded-xl transition cursor-pointer"
             >
               Create Account
             </button>
 
             <p className="mt-6 text-center text-sm text-gray-600">
-              Already have an account?{" "}
+              Already have an account?{' '}
               <Link
                 to="/login"
                 className="text-amber-600 font-semibold hover:underline"
@@ -171,7 +169,7 @@ function SignUp() {
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default SignUp;
+export default SignUp
