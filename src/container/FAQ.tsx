@@ -52,7 +52,7 @@ function FAQ() {
 
   const filteredQuestions = questions.filter(
     (item) =>
-      activeCategory === 'All Questions' || item.category === activeCategory
+      activeCategory === 'All Questions' || item.category === activeCategory,
   )
   return (
     <div className="bg-cream min-h-screen py-12 px-4">

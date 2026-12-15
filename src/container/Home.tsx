@@ -69,7 +69,7 @@ function Home() {
             }
 
             navigate(
-              `/cars?category=${carType}&pickup=${pickupDate}&return=${returnDate}`
+              `/cars?category=${carType}&pickup=${pickupDate}&return=${returnDate}`,
             )
           }}
           className="bg-brand text-navy rounded-full p-3 font-bold hover:bg-brand-dark"
