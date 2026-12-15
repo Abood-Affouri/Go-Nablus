@@ -13,6 +13,9 @@ import SignUp from './container/SignUp'
 import ContactUs from './container/ContactUs'
 import MyFavorites from './container/MyFavorites'
 import SearchCar from './container/SearchCar'
+import Booking from './container/Booking'
+import UserProfile from './container/UserProfile'
+import BookingConfirmation from './container/BookingConfirmation'
 
 const pages = [
   ['/', 'Home'],
@@ -57,6 +60,9 @@ function getPage(path: string, title: string) {
   if (path === '/login') return <Login />
   if (path === '/signup') return <SignUp />
   if (path === '/contact-us') return <ContactUs />
+  if (path === '/booking/:id') return <Booking />
+  if (path === '/profile') return <UserProfile />
+  if (path === '/booking-confirmation') return <BookingConfirmation />
   return <PlaceholderPage title={title} />
 }
 
