@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Header from './component/Header'
 import Footer from './component/Footer'
+import ProtectedRoute from './component/ProtectedRoute'
 import Home from './container/Home'
 import FAQ from './container/FAQ'
 import About from './container/About'
@@ -33,6 +34,15 @@ const pages = [
   ['/login', 'Login'],
   ['/signup', 'Signup'],
   ['/contact-us', 'Contact Us'],
+]
+
+// Pages that only a logged-in user can open
+const protectedPaths = [
+  '/favorites',
+  '/my-booking',
+  '/booking/:id',
+  '/profile',
+  '/booking-confirmation',
 ]
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -75,7 +85,17 @@ function App() {
         <div className="flex-1">
           <Routes>
             {pages.map(([path, title]) => (
-              <Route key={path} path={path} element={getPage(path, title)} />
+              <Route
+                key={path}
+                path={path}
+                element={
+                  protectedPaths.includes(path) ? (
+                    <ProtectedRoute>{getPage(path, title)}</ProtectedRoute>
+                  ) : (
+                    getPage(path, title)
+                  )
+                }
+              />
             ))}
           </Routes>
         </div>
