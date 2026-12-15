@@ -12,6 +12,7 @@ import Login from './container/LoginPage'
 import SignUp from './container/SignUp'
 import ContactUs from './container/ContactUs'
 import MyFavorites from './container/MyFavorites'
+import SearchCar from './container/SearchCar'
 
 const pages = [
   ['/', 'Home'],
@@ -49,6 +50,7 @@ function getPage(path: string, title: string) {
   if (path === '/about-us') return <About />
   if (path === '/cars') return <CarList />
   if (path === '/favorites') return <MyFavorites />
+  if (path === '/search') return <SearchCar />
   if (path === '/cars/:id') return <CarDetails />
   if (path === '/my-booking') return <MyBookings />
   if (path === '/forgot-password') return <ForgotPassword />

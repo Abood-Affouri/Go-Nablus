@@ -72,7 +72,7 @@ const CarList = () => {
             <p className="mt-1 text-sm text-gray-500">
               {formatDate(pickup)} - {formatDate(returnDate)}
               <Link
-                to="/search"
+                to={`/search?${searchParams}`}
                 className="ml-2 font-medium text-brand-dark hover:underline"
               >
                 Change
