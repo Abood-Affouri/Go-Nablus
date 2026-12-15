@@ -13,12 +13,15 @@ const formatDate = (date: string) =>
 type SortOption = 'price' | 'name'
 
 const CATEGORIES = ['Economy', 'SUV', 'Luxury', 'Family']
+const MIN_PRICE = 50
+const MAX_PRICE = 200
 
 const CarList = () => {
   const { cars, loading, error } = useCars()
   const { toggleFavorite, isFavorite } = useFavorites()
   const [searchParams] = useSearchParams()
   const [sortBy, setSortBy] = useState<SortOption>('price')
+  const [maxPrice, setMaxPrice] = useState(MAX_PRICE)
 
   const pickup = searchParams.get('pickup')
   const returnDate = searchParams.get('return')
@@ -47,8 +50,9 @@ const CarList = () => {
   const visibleCars = cars
     .filter(
       (car) =>
-        selectedCategories.length === 0 ||
-        selectedCategories.includes(car.category),
+        (selectedCategories.length === 0 ||
+          selectedCategories.includes(car.category)) &&
+        Number(car.pricePerDay) <= maxPrice,
     )
     .sort((a, b) =>
       sortBy === 'price'
@@ -117,6 +121,34 @@ const CarList = () => {
               ))}
             </div>
           </fieldset>
+
+          <div className="mt-6 border-t border-gray-100 pt-5">
+            <div className="mb-2 flex items-center justify-between">
+              <label
+                htmlFor="max-price"
+                className="text-sm font-semibold text-navy"
+              >
+                Price per day
+              </label>
+              <span className="text-sm text-gray-500">Up to ${maxPrice}</span>
+            </div>
+
+            <input
+              id="max-price"
+              type="range"
+              min={MIN_PRICE}
+              max={MAX_PRICE}
+              step={5}
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(Number(e.target.value))}
+              className="w-full cursor-pointer accent-brand"
+            />
+
+            <div className="mt-2 flex justify-between text-xs text-gray-500">
+              <span>${MIN_PRICE} / day</span>
+              <span>${MAX_PRICE} / day</span>
+            </div>
+          </div>
         </aside>
 
         <section className="w-full flex-1">
