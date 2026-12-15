@@ -4,8 +4,16 @@ import { CalendarIcon, HeartIcon, LogoutIcon, UserIcon } from './Icons'
 
 const links = [
   { to: '/profile', icon: <UserIcon className="h-5 w-5" />, label: 'Profile' },
-  { to: '/favorites', icon: <HeartIcon className="h-5 w-5" />, label: 'My Favorites' },
-  { to: '/my-booking', icon: <CalendarIcon className="h-5 w-5" />, label: 'My Bookings' },
+  {
+    to: '/favorites',
+    icon: <HeartIcon className="h-5 w-5" />,
+    label: 'My Favorites',
+  },
+  {
+    to: '/my-booking',
+    icon: <CalendarIcon className="h-5 w-5" />,
+    label: 'My Bookings',
+  },
 ]
 
 const AccountSidebar = () => {
