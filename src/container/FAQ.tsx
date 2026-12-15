@@ -111,7 +111,7 @@ function FAQ() {
             </div>
           ))}
         </div>
-        <div className="mt-10 bg-white rounded-xl p-6 shadow-sm border-l-4 border-amber-400 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-10 bg-white rounded-xl p-6 shadow-sm border-l-4 border-brand flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <span className="bg-stone-100 rounded-full p-3 text-2xl">🎧</span>
 

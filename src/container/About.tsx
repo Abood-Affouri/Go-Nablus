@@ -8,7 +8,7 @@ function About() {
         <section className="grid md:grid-cols-12 gap-10 items-center">
           <div className="md:col-span-5">
             <p className="text-brand-dark text-xs font-bold tracking-wider uppercase mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-brand inline-block"></span>
               EST. 2017 • MOUNT GERIZIM FOOTHILLS
             </p>
 
@@ -32,7 +32,7 @@ function About() {
                 Explore The Fleet →
               </Link>
               <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
-                <span className="text-amber-500">✔</span> Local Curated Quality
+                <span className="text-brand">✔</span> Local Curated Quality
               </span>
             </div>
           </div>
@@ -46,7 +46,7 @@ function About() {
 
             <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-4 shadow-lg flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-navy text-amber-400 flex items-center justify-center font-bold shrink-0">
+                <div className="w-10 h-10 rounded-full bg-navy text-brand flex items-center justify-center font-bold shrink-0">
                   ⚡
                 </div>
                 <div>
@@ -178,7 +178,7 @@ function About() {
 
         <section className="bg-navy rounded-2xl p-6 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-white shadow-md">
           <div className="flex items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-amber-400 text-lg shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-brand text-lg shrink-0">
               🏢
             </div>
             <div>
