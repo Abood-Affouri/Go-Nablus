@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import aboutUsCars from "../assets/cars/about-us-cars.jpeg";
+import { Link } from 'react-router-dom'
+import aboutUsCars from '../assets/cars/about-us-cars.jpeg'
 
 function About() {
   return (
@@ -206,7 +206,7 @@ function About() {
         </section>
       </div>
     </div>
-  );
+  )
 }
 
-export default About;
+export default About
