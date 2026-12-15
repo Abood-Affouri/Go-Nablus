@@ -1,8 +1,7 @@
-
-
 import { useEffect, useState } from 'react'
 import type { Car } from '../types/car'
 
+// Gets one car by its id (used in the Car Details page)
 export const useCar = (id: string | undefined) => {
   const [car, setCar] = useState<Car | null>(null)
   const [loading, setLoading] = useState(true)
@@ -10,12 +9,6 @@ export const useCar = (id: string | undefined) => {
 
   useEffect(() => {
     const fetchCar = async () => {
-      if (!id) {
-        setError('Car ID not found')
-        setLoading(false)
-        return
-      }
-
       try {
         const response = await fetch(`${import.meta.env.VITE_API_URL}/cars/${id}`)
 
@@ -26,7 +19,7 @@ export const useCar = (id: string | undefined) => {
         const data: Car = await response.json()
         setCar(data)
       } catch {
-        setError('Could not load car. Please try again.')
+        setError('Could not load this car. Please try again.')
       } finally {
         setLoading(false)
       }
@@ -37,6 +30,3 @@ export const useCar = (id: string | undefined) => {
 
   return { car, loading, error }
 }
-
-
-

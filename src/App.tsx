@@ -1,15 +1,22 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Header from './component/Header'
+import Footer from './component/Footer'
+import Home from './container/Home'
+import FAQ from './container/FAQ'
+import About from './container/About'
+import CarDetails from './container/CarDetails'
 import CarList from './container/CarList'
-import Booking from './container/Booking';
-import BookingConfirmation from './container/BookingConfirmation';
-
-
-import UserProfile from './container/UserProfile';
-
-
-
-
-
+import ForgotPassword from './container/ForgotPassword'
+import MyBookings from './container/MyBookings'
+import Login from './container/LoginPage'
+import SignUp from './container/SignUp'
+import ContactUs from './container/ContactUs'
+import MyFavorites from './container/MyFavorites'
+import SearchCar from './container/SearchCar'
+import Booking from './container/Booking'
+import UserProfile from './container/UserProfile'
+import BookingConfirmation from './container/BookingConfirmation'
 
 const pages = [
   ['/', 'Home'],
@@ -29,56 +36,55 @@ const pages = [
   ['/contact-us', 'Contact Us'],
 ]
 
-function PlaceholderPage({ title }: { title: string }) {  return (
+function PlaceholderPage({ title }: { title: string }) {
+  return (
     <main className="mx-auto max-w-6xl p-8">
       <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-2 text-slate-600">هذه الصفحة جاهزة لإضافة التصميم والمحتوى.</p>
+      <p className="mt-2 text-slate-600">
+        هذه الصفحة جاهزة لإضافة التصميم والمحتوى.
+      </p>
     </main>
   )
 }
 
+// Returns the real page if it is ready, otherwise the placeholder
+function getPage(path: string, title: string) {
+  if (path === '/') return <Home />
+  if (path === '/faq') return <FAQ />
+  if (path === '/about-us') return <About />
+  if (path === '/cars') return <CarList />
+  if (path === '/favorites') return <MyFavorites />
+  if (path === '/search') return <SearchCar />
+  if (path === '/cars/:id') return <CarDetails />
+  if (path === '/my-booking') return <MyBookings />
+  if (path === '/forgot-password') return <ForgotPassword />
+  if (path === '/login') return <Login />
+  if (path === '/signup') return <SignUp />
+  if (path === '/contact-us') return <ContactUs />
+  if (path === '/booking/:id') return <Booking />
+  if (path === '/profile') return <UserProfile />
+  if (path === '/booking-confirmation') return <BookingConfirmation />
+  return <PlaceholderPage title={title} />
+}
+
 function App() {
   return (
-
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50">
-        <nav className="flex flex-wrap gap-4 border-b bg-white p-4">
-          {pages.map(([path, title]) =>
-            path.includes(':') ? null : (
-              <Link
-                key={path}
-                to={path}
-                className="text-sm text-blue-700 hover:underline"
-              >
-                {title}
-              </Link>
-            ),
-          )}
-        </nav>
+      <div className="flex min-h-screen flex-col bg-cream">
+        <Header />
 
-        <Routes>
-          {pages.map(([path, title]) => (
-            <Route
-              key={path}
-              path={path}
-              element=
-              {
-  
+        <div className="flex-1">
+          <Routes>
+            {pages.map(([path, title]) => (
+              <Route key={path} path={path} element={getPage(path, title)} />
+            ))}
+          </Routes>
+        </div>
 
-         path === '/cars' ? <CarList /> :
-         path === '/booking/:id' ? <Booking /> :
-         path === '/booking-confirmation' ? <BookingConfirmation /> :  <PlaceholderPage title={title} />      
-
-         
-              }
-            />
-          ))}
-        </Routes>
+        <Footer />
       </div>
     </BrowserRouter>
-
-
   )
 }
 
-export default App;
+export default App
