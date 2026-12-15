@@ -12,6 +12,8 @@ const formatDate = (date: string) =>
 
 type SortOption = 'price' | 'name'
 
+const CATEGORIES = ['Economy', 'SUV', 'Luxury', 'Family']
+
 const CarList = () => {
   const { cars, loading, error } = useCars()
   const { toggleFavorite, isFavorite } = useFavorites()
@@ -20,6 +22,19 @@ const CarList = () => {
 
   const pickup = searchParams.get('pickup')
   const returnDate = searchParams.get('return')
+  const categoryFromUrl = searchParams.get('category')
+
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+    categoryFromUrl ? [categoryFromUrl] : [],
+  )
+
+  const toggleCategory = (category: string) => {
+    setSelectedCategories((current) =>
+      current.includes(category)
+        ? current.filter((item) => item !== category)
+        : [...current, category],
+    )
+  }
 
   if (loading) {
     return <p className="p-8">Loading cars...</p>
@@ -29,11 +44,17 @@ const CarList = () => {
     return <p className="p-8 text-red-600">{error}</p>
   }
 
-  const sortedCars = [...cars].sort((a, b) =>
-    sortBy === 'price'
-      ? Number(a.pricePerDay) - Number(b.pricePerDay)
-      : a.name.localeCompare(b.name),
-  )
+  const visibleCars = cars
+    .filter(
+      (car) =>
+        selectedCategories.length === 0 ||
+        selectedCategories.includes(car.category),
+    )
+    .sort((a, b) =>
+      sortBy === 'price'
+        ? Number(a.pricePerDay) - Number(b.pricePerDay)
+        : a.name.localeCompare(b.name),
+    )
 
   return (
     <main className="mx-auto max-w-[1504px] px-4 py-10 sm:px-8">
@@ -72,15 +93,50 @@ const CarList = () => {
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {sortedCars.map((car) => (
-          <CarCard
-            key={car.id}
-            car={car}
-            isFavorite={isFavorite(car.id)}
-            onToggleFavorite={toggleFavorite}
-          />
-        ))}
+      <div className="flex flex-col items-start gap-8 lg:flex-row">
+        <aside className="w-full shrink-0 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm lg:w-[260px]">
+          <fieldset>
+            <legend className="mb-3 text-sm font-semibold text-navy">
+              Car type
+            </legend>
+
+            <div className="space-y-2">
+              {CATEGORIES.map((category) => (
+                <label
+                  key={category}
+                  className="flex cursor-pointer items-center gap-2.5 text-sm text-gray-600 hover:text-navy"
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedCategories.includes(category)}
+                    onChange={() => toggleCategory(category)}
+                    className="h-4 w-4 cursor-pointer accent-navy"
+                  />
+                  {category}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </aside>
+
+        <section className="w-full flex-1">
+          {visibleCars.length === 0 ? (
+            <p className="rounded-2xl bg-white p-8 text-center text-gray-500">
+              No cars match your filters.
+            </p>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {visibleCars.map((car) => (
+                <CarCard
+                  key={car.id}
+                  car={car}
+                  isFavorite={isFavorite(car.id)}
+                  onToggleFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </main>
   )
