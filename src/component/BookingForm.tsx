@@ -60,6 +60,16 @@ function BookingForm() {
       return
     }
 
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setSaveError('Please enter a valid email.')
+      return
+    }
+
+    if (!/^\+?\d{9,15}$/.test(phone)) {
+      setSaveError('Please enter a valid phone number.')
+      return
+    }
+
     if (days === 0) {
       setSaveError('Return date must be after the pick-up date.')
       return
