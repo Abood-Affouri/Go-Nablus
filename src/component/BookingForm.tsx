@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import BookedCar from './BookedCar'
 import { useCar } from '../hooks/useCar'
+import { useAuth } from '../hooks/useAuth'
 
 const LOCATIONS = [
   'Nablus City Center',
@@ -21,6 +22,7 @@ function BookingForm() {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
   const { car: selectedCar, loading, error } = useCar(id)
   const today = new Date().toLocaleDateString('en-CA')
 
@@ -86,6 +88,7 @@ function BookingForm() {
       phone: phone,
       email: email,
       location: location,
+      userId: user?.uid,
     }
 
     try {

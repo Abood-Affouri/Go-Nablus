@@ -93,7 +93,7 @@ function Userprofileform() {
             id="phone"
             type="tel"
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            onChange={(e) => setPhone(e.target.value.replace(/[^0-9]/g, ''))}
             placeholder="Enter your phone number"
             required
             className={inputClass}
