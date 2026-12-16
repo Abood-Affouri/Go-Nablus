@@ -10,10 +10,12 @@ function AuthImage({ imageSrc, altText, title }: AuthImageProps) {
       <img
         src={imageSrc}
         alt={altText}
-        className="w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover"
       />
 
-      <h2 className="absolute inset-0 w-full h-full object-cover">{title}</h2>
+      <h2 className="absolute bottom-8 left-8 text-3xl font-bold text-white">
+        {title}
+      </h2>
     </div>
   )
 }
