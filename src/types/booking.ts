@@ -6,4 +6,5 @@ export type Booking = {
   pickupDate: string
   returnDate: string
   totalPrice: string
+  userId?: string
 }
