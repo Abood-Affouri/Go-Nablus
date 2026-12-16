@@ -20,7 +20,9 @@ function Home() {
           backgroundImage: `linear-gradient(to bottom, rgba(255,255,255,0.35), rgba(255,255,255,0.55) 50%, white 100%), url(${hero})`,
         }}
       >
-        <h1 className="text-4xl font-bold text-navy">Your Road Starts Here.</h1>
+        <h1 className="px-4 text-center text-4xl font-bold text-navy">
+          Your Road Starts Here.
+        </h1>
       </section>
       <div className="relative -mt-16 mx-auto max-w-5xl bg-white rounded-xl shadow-lg p-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
         <div>
